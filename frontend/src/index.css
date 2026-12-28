@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@theme {
+  --font-heading: 'Manrope Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  /* The client's own words always use this font, and nothing else does. */
+  --font-source: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-page: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-ink: #17212b;
+  --color-ink-hover: #2c3a48;
+  --color-soft: #647180;
+  --color-muted: #8b95a1;
+  --color-line: #dce2e8;
+
+  --color-confirmed: #177245;
+  --color-confirmed-bg: #eaf5ee;
+  --color-confirmed-mark: #bfe5cd;
+  --color-unclear: #b7791f;
+  --color-unclear-bg: #fff5e4;
+  --color-unclear-mark: #ffdf9e;
+  /* A darker amber for small text, so it is easy to read. */
+  --color-unclear-text: #85540f;
+  --color-missing: #c2413b;
+  --color-missing-bg: #fcedec;
+
+  --animate-evidence: evidence 900ms ease-out;
+  @keyframes evidence {
+    from {
+      background-size: 0% 100%;
+    }
+    to {
+      background-size: 100% 100%;
+    }
+  }
+}
+
+/* Dark mode: the same names with different colours, so no screen needs its own dark version. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-page: #10161d;
+  --color-surface: #18212b;
+  --color-ink: #e8edf2;
+  --color-ink-hover: #ffffff;
+  --color-soft: #a7b3bf;
+  --color-muted: #7d8996;
+  --color-line: #33404d;
+
+  --color-confirmed: #74d3a0;
+  --color-confirmed-bg: #15302a;
+  --color-confirmed-mark: #1f5f41;
+  --color-unclear: #d99a3c;
+  --color-unclear-bg: #33291a;
+  --color-unclear-mark: #6e4c12;
+  --color-unclear-text: #f2c57a;
+  --color-missing: #f5958d;
+  --color-missing-bg: #3a2226;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .field {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-base placeholder:text-soft sm:text-sm;
+  }
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-surface px-4 text-sm font-semibold hover:border-ink disabled:opacity-50;
+  }
+  .button-dark {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-ink px-5 text-sm font-semibold text-surface hover:bg-ink-hover disabled:bg-soft;
+  }
+  /* Small actions: big enough for a thumb on a phone, compact on a laptop. */
+  .button-small {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-soft hover:bg-page hover:text-ink sm:min-h-8;
+  }
+}
+
+/* Drawn as a background, so it can sweep across the words from left to right. */
+.evidence-active {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
