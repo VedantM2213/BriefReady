@@ -1,3 +1,8 @@
+import { useState } from 'react'
+import PasteScreen from './components/PasteScreen'
+
+// Temporary: shows only the first screen. Step 15 replaces this file.
 export default function App() {
-  return <h1 className="p-8 text-3xl font-bold">BriefReady</h1>
+  const [message, setMessage] = useState('')
+  return <PasteScreen message={message} loading={false} error={null} onChange={setMessage} onSubmit={() => {}} />
 }
