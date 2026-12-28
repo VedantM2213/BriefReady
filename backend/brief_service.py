@@ -2,7 +2,14 @@
 
 import ai_client
 from quote_checker import find_quote, turning_word_before
-from rules import PRIORITY, REQUIRED, VAGUE_WORDS, find_vague_words
+from rules import (
+    PRIORITY,
+    REQUIRED,
+    TECHNICAL,
+    VAGUE_WORDS,
+    find_vague_words,
+    is_order_to_the_tool,
+)
 from schemas import AIOpenDecision, AIPoint, Brief, Point, RejectedPoint
 
 
@@ -62,7 +69,9 @@ def _label(message: str, point: AIPoint, span: tuple[int, int]) -> Point:
     turning_word = turning_word_before(message, start)
 
     reason = None
-    if vague:
+    if is_order_to_the_tool(message, start, end):
+        reason = "This sentence gives orders to the tool, so it is not proof"
+    elif vague:
         reason = "Vague wording: " + ", ".join(f"“{word}”" for word in vague)
     elif turning_word:
         reason = f"“{turning_word}” comes just before these words and may change the meaning"
@@ -77,7 +86,7 @@ def _label(message: str, point: AIPoint, span: tuple[int, int]) -> Point:
         id="",
         category=point.category,
         status="unclear" if reason else "confirmed",
-        text=point.text,
+        text=point.text[:1].upper() + point.text[1:],
         quote=quote,
         start=start,
         end=end,
@@ -149,9 +158,10 @@ def _open_decisions(decisions: list[AIOpenDecision]) -> list[Point]:
             id="",
             category="other",
             status="missing",
-            text=decision.text,
+            text=decision.text[:1].upper() + decision.text[1:],
             question=decision.question,
             priority=PRIORITY["feature"],
         )
         for decision in decisions[:3]
+        if not TECHNICAL.search(decision.text)
     ]

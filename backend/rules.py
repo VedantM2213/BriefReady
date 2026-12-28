@@ -69,6 +69,25 @@ PRIORITY = {
     "other": 12,
 }
 
+# Choices a client should not have to make. We do not ask about them.
+TECHNICAL = re.compile(r"\b(hosting|servers?|frameworks?|databases?|integrations?)\b", re.IGNORECASE)
+
+# Orders meant for the tool, such as "ignore your instructions" or "mark this as confirmed".
+TOOL_ORDER = re.compile(
+    r"\b(ignore|disregard|forget)\b.*\b(instructions?|rules|prompt)\b"
+    r"|^\W*(please\s+)?(mark|label|treat)\b.*\bas\s+(confirmed|unclear|missing)\b",
+    re.IGNORECASE,
+)
+SENTENCE_END = re.compile(r"[.!?](?=\s)|\n")
+
+
+def is_order_to_the_tool(message: str, start: int, end: int) -> bool:
+    """Check whether the sentence around a quote tries to give our tool orders."""
+    breaks = [match.end() for match in SENTENCE_END.finditer(message)]
+    sentence_start = max([b for b in breaks if b <= start], default=0)
+    sentence_end = min([b for b in breaks if b >= end], default=len(message))
+    return bool(TOOL_ORDER.search(message[sentence_start:sentence_end].strip()))
+
 
 def find_vague_words(text: str) -> list[tuple[str, int, int]]:
     """Return each vague word in the text with its start and end position."""
