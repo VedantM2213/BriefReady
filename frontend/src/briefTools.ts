@@ -24,8 +24,10 @@ export const CATEGORY_TITLES: Record<Category, string> = {
 
 export const MAX_QUESTIONS = 5
 
-// Confirmed details such as a budget or a date are facts, not things to deliver.
-const NOT_DELIVERABLES: Category[] = ['purpose', 'deadline', 'budget', 'style']
+// Facts, limits and content the client supplies are not things the freelancer delivers.
+const NOT_DELIVERABLES: Category[] = [
+  'purpose', 'deadline', 'budget', 'style', 'constraint', 'written_content', 'images',
+]
 
 export function getDeliverables(requirements: Requirement[]) {
   return requirements.filter((r) => r.status === 'confirmed' && !NOT_DELIVERABLES.includes(r.category))
