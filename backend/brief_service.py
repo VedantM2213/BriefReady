@@ -80,7 +80,12 @@ def _label(message: str, point: AIPoint, span: tuple[int, int]) -> Point:
 
     question = None
     if reason:
-        question = point.question.strip() or f"Can you tell us more about this: “{quote}”?"
+        our_questions = [VAGUE_WORDS[word][1] for word in vague if VAGUE_WORDS[word]]
+        question = (
+            point.question.strip()
+            or next(iter(our_questions), None)
+            or f"Can you tell us more about this: “{quote}”?"
+        )
 
     return Point(
         id="",

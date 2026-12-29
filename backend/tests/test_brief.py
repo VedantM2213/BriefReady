@@ -81,7 +81,9 @@ def test_ai_can_correct_a_quote_once(make_brief):
 
 def test_vague_word_beats_a_confident_ai(make_brief):
     brief = make_brief(BAKERY, points=[ai_point("deliverable", "Website", "modern website")])
-    assert by_category(brief, "deliverable")[0]["status"] == "unclear"
+    website = by_category(brief, "deliverable")[0]
+    assert website["status"] == "unclear"
+    assert website["question"] == "Can you share two websites or designs you like?"
 
 
 def test_half_a_quote_with_no_before_it_is_not_confirmed(make_brief):
