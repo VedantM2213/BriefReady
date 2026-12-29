@@ -137,7 +137,7 @@ onChange={(event) => update({ ...brief, title: event.target.value })}
                 
 <button type="button" className="button text-missing" onClick={onStartOver}>Delete</button>
                 
-<button type="button" className="button" onClick={() => setConfirmingStart(false)} autoFocus>Keep</button>
+<button type="button" className="button" onClick={() => setConfirmingStart(false)} autoFocus>Cancel</button>
               
 </>
             
